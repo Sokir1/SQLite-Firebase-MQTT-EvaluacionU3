@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
+
+        <!-- Tarjeta Conexión Bróker MQTT -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Protocolo MQTT — Alertas de Bodega"
+                    android:textColor="#D4B28C"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/lblEstadoMqtt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Estado: Desconectado"
+                    android:textColor="#FFCC80"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="URL Bróker MQTT (ej: tcp://broker.hivemq.com:1883)"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtBrokerUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textUri"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="Tópico MQTT"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtTopicoMqtt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnConectarMqtt"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="Conectar"
+                        android:textColor="#2E1C15"
+                        android:textStyle="bold"
+                        app:backgroundTint="#D4B28C"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDesconectarMqtt"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="Desconectar"
+                        android:textColor="#FF8A80"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="#FF8A80" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Formulario para Enviar Mensajes al Bróker MQTT -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Enviar Mensaje al Bróker MQTT"
+                    android:textColor="#D4B28C"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="Escribe tu mensaje o aviso de bodega"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtMensajeMqtt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minLines="2"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnviarMqtt"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:text="Publicar mensaje MQTT"
+                    android:textColor="#2E1C15"
+                    android:textStyle="bold"
+                    app:backgroundTint="#D4B28C"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAlertaPruebaMqtt"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Simular alerta de stock crítico"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    app:backgroundTint="#6D4C41"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bandeja de Mensajes Recibidos -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Mensajes Recibidos (Suscriptor)"
+                        android:textColor="#D4B28C"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLimpiarMqtt"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Limpiar"
+                        android:textColor="#FFCC80" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Aquí aparecen los mensajes enviados desde la app, desde clientes externos (HiveMQ Web) y las alertas automáticas al bajar del stock mínimo."
+                    android:textColor="#D7CCC8"
+                    android:textSize="12sp" />
+
+                <ListView
+                    android:id="@+id/lstMensajesMqtt"
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp"
+                    android:background="#FAF6F1"
+                    android:divider="#D4B28C"
+                    android:dividerHeight="1dp"
+                    android:nestedScrollingEnabled="true" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVolverMqtt"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Volver al menú"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:backgroundTint="#CC2E1C15"
+            app:cornerRadius="12dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp" />
+    </LinearLayout>
+</ScrollView>

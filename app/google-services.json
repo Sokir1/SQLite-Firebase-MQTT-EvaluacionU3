@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1079259586431",
+    "firebase_url": "https://bodega-leander-default-rtdb.firebaseio.com",
+    "project_id": "bodega-leander",
+    "storage_bucket": "bodega-leander.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1079259586431:android:717234672ab836a6f3444a",
+        "android_client_info": {
+          "package_name": "com.example.sqlite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzQ7P69IfpDzqCH6ghbY24iar_06CLONw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

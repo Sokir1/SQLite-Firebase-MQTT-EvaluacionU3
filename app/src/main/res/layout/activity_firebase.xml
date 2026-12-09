@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
+
+        <!-- Encabezado Firebase -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Firebase Realtime Database"
+                    android:textColor="#D4B28C"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/lblEstadoFirebase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Conectado a base externa (Categorías, Productos y Movimientos)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="URL Realtime Database (opcional si está en google-services.json)"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtUrlFirebase"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textUri"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarUrlFirebase"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Guardar URL de Firebase"
+                    android:textColor="#D4B28C"
+                    app:strokeColor="#D4B28C" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Formulario de Envío de Datos a Firebase -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Enviar Categoría a Firebase (y SQLite)"
+                    android:textColor="#D4B28C"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="Nombre de la categoría"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtFbNombreCategoria"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="Descripción"
+                    android:textColorHint="#5D4037"
+                    app:boxBackgroundColor="#FAF6F1"
+                    app:hintTextColor="#5D4037">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtFbDescCategoria"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#212121" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnviarFirebase"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:text="Enviar a Firebase"
+                    android:textColor="#2E1C15"
+                    android:textStyle="bold"
+                    app:backgroundTint="#D4B28C"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSincronizarTodo"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Sincronizar todo SQLite → Firebase"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    app:backgroundTint="#6D4C41"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Consulta de datos almacenados en Firebase -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E62E1C15"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Datos Almacenados en Firebase"
+                    android:textColor="#D4B28C"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spNodoFirebase"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#FAF6F1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCargarFirebase"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Cargar lista desde Firebase"
+                    android:textColor="#2E1C15"
+                    android:textStyle="bold"
+                    app:backgroundTint="#D4B28C"
+                    app:cornerRadius="12dp" />
+
+                <ListView
+                    android:id="@+id/lstDatosFirebase"
+                    android:layout_width="match_parent"
+                    android:layout_height="280dp"
+                    android:layout_marginTop="12dp"
+                    android:background="#FAF6F1"
+                    android:divider="#D4B28C"
+                    android:dividerHeight="1dp"
+                    android:nestedScrollingEnabled="true" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVolverFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Volver al menú"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:backgroundTint="#CC2E1C15"
+            app:cornerRadius="12dp"
+            app:strokeColor="#D4B28C"
+            app:strokeWidth="1.5dp" />
+    </LinearLayout>
+</ScrollView>
